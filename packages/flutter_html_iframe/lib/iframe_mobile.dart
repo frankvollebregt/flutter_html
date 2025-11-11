@@ -48,6 +48,7 @@ class IframeWidget extends StatelessWidget {
       srcUri = Uri.tryParse(extensionContext.attributes['src'] ?? "") ?? Uri();
     }
 
+    print('building web view widget');
     return SizedBox(
       width: givenWidth ?? (givenHeight ?? 150) * 2,
       height: givenHeight ?? (givenWidth ?? 300) / 2,
@@ -55,7 +56,11 @@ class IframeWidget extends StatelessWidget {
         style: extensionContext.styledElement!.style,
         childIsReplaced: true,
         child: WebViewWidget(
-          controller: controller..loadRequest(srcUri),
+          controller: controller
+            ..loadRequest(srcUri, headers: {
+              'Referrer-Policy': 'strict-origin-when-cross-origin',
+              'Referer': 'https://io.flutter.app'
+            }),
           key: key,
           gestureRecognizers: {Factory(() => VerticalDragGestureRecognizer())},
         ),
